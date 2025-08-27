@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Aniversário, Deliane Cristina 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(#ffdde1, #ee9ca7);
+      font-family: 'Open Sans', sans-serif;
+      color: #4b0d0d;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      color: #c0392b;
+      margin-bottom: 30px;
+    }
+
+    .message-part {
+      display: none;
+      font-size: 1.2em;
+      margin: 20px 0;
+      transition: opacity 0.5s ease;
+    }
+
+    button {
+      background-color: #ff5e78;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1em;
+      margin-top: 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e14a61;
+    }
+
+    audio {
+      display: none;
+    }
+
+    .final-surprise {
+      margin-top: 40px;
+      display: none;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      max-height: 700px; /* ou qualquer altura fixa que prefiras */
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      object-fit: cover;
+    }
+
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="URL-DA-TUA-MUSICA.mp3" type="audio/mpeg">
+    O teu navegador não suporta áudio HTML.
+  </audio>
+
+  <div class="container">
+    <h1>Feliz Aniversário, Deliane Cristina 💝</h1>
+
+    <div id="msg1" class="message-part">Oi, minha princesa...</div>
+    <div id="msg2" class="message-part">Hoje o mundo inteiro ganha cor, só porque você nasceu.</div>
+    <div id="msg3" class="message-part">O dia 27 de agosto é mais do que especial — é o dia em que a mulher mais linda, doce e forte que eu conheço veio ao mundo.</div>
+    <div id="msg4" class="message-part">Eu agradeço a Deus por cada detalhe seu... seu sorriso, sua voz, sua maneira única de me fazer sentir amado mesmo à distância.</div>
+    <div id="msg5" class="message-part">Que neste novo ciclo, você seja cercada de luz, saúde, paz e muitos motivos para sorrir.</div>
+    <div id="msg6" class="message-part">Estarei sempre aqui, torcendo por você, cuidando do teu coração, e sonhando com o nosso futuro lado a lado.</div>
+    <div id="msg7" class="message-part">Te amo mais do que palavras podem dizer.</div>
+    <div id="msg8" class="message-part">Feliz aniversário, minha linda Deliane.</div>
+    <div id="msg9" class="message-part">❤️ Com todo o meu amor,<br>Rúben Xavier Periquito</div>
+
+    <button onclick="mostrarProximaMensagem()">Revela a próxima frase</button>
+
+  <script>
+  let index = 1;
+  const total = 9;
+  let videoIndex = 0;
+
+  function falarTexto(texto) {
+    const utterance = new SpeechSynthesisUtterance(texto);
+    const voices = window.speechSynthesis.getVoices();
+    const vozBR = voices.find(v => v.lang === "pt-BR" && v.name.includes("Google") || v.name.includes("female"));
+    if (vozBR) {
+      utterance.voice = vozBR;
+    }
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    speechSynthesis.speak(utterance);
+  }
+
+  function mostrarProximaMensagem() {
+    const mensagemAtual = document.getElementById(`msg${index}`);
+    if (mensagemAtual) {
+      mensagemAtual.style.display = "block";
+      falarTexto(mensagemAtual.innerText);
+      index++;
+      if (index > total) {
+        document.querySelector("button").style.display = "none";
+        document.getElementById("surpresaFinal").style.display = "block";
+      }
+    }
+  }
+
+  function mostrarVideo() {
+    const videoContainer = document.getElementById("videoContainer");
+    const videoPlayer = document.getElementById("videoPlayer");
+    const videoSource = document.getElementById("videoSource");
+
+    videoContainer.style.display = "block";
+    videoSource.src = videoPlaylist[videoIndex];
+    videoPlayer.load();
+    videoPlayer.play();
+
+    videoPlayer.onended = () => {
+      videoIndex++;
+      if (videoIndex < videoPlaylist.length) {
+        videoSource.src = videoPlaylist[videoIndex];
+        videoPlayer.load();
+        videoPlayer.play();
+      }
+    };
+  }
+
+  window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+
+
+</body>
+</html>
